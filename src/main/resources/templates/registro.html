@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RayStore - Registro de Usuario</title>
+    <!-- Hoja de estilos propia del sitio -->
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+    <!-- Bootstrap 5 para estilos del formulario -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Estilos específicos para el formulario de registro */
+        body { background: #f4f4f4; font-family: Arial, sans-serif; }
+        .card-registro {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.15);
+            max-width: 500px;
+            margin: 40px auto;
+        }
+        .card-registro h2 { color: darkcyan; text-align: center; margin-bottom: 25px; }
+        .btn-registro {
+            background-color: darkcyan;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 6px;
+        }
+        .btn-registro:hover { background-color: #006666; color: white; }
+        .link-login { text-align: center; margin-top: 15px; }
+        .link-login a { color: darkcyan; }
+        footer { margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <!-- ════════════════════════════════════════════════════════════
+         HEADER con navegación (mismo estilo que el resto del sitio)
+         ════════════════════════════════════════════════════════════ -->
+    <header>
+        <h1>RayStore</h1>
+        <nav>
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/guitarras}">Guitarras</a>
+            <a th:href="@{/pianos}">Pianos</a>
+            <a th:href="@{/accesorios}">Accesorios</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- ════════════════════════════════════════════════════════
+             FORMULARIO DE REGISTRO
+             - th:object se vincula al atributo "usuario" del modelo
+             - th:action envía los datos a POST /registro
+             ════════════════════════════════════════════════════════ -->
+        <div class="card-registro">
+            <h2>Crear cuenta</h2>
+
+            <form th:action="@{/registro}" th:object="${usuario}" method="post">
+
+                <!-- Campo: Nombre -->
+                <div class="mb-3">
+                    <label class="form-label">Nombre completo</label>
+                    <input type="text" th:field="*{nombre}" class="form-control"
+                           th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid' : ''"
+                           placeholder="Ej: Juan Pérez">
+                    <!-- Mensaje de error si la validación @NotBlank falla -->
+                    <div class="text-danger" th:if="${#fields.hasErrors('nombre')}"
+                         th:errors="*{nombre}"></div>
+                </div>
+
+                <!-- Campo: Correo electrónico -->
+                <div class="mb-3">
+                    <label class="form-label">Correo electrónico</label>
+                    <input type="email" th:field="*{correo}" class="form-control"
+                           th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid' : ''"
+                           placeholder="Ej: usuario@correo.com">
+                    <!-- Mensaje de error si la validación @NotBlank o @Email falla -->
+                    <div class="text-danger" th:if="${#fields.hasErrors('correo')}"
+                         th:errors="*{correo}"></div>
+                </div>
+
+                <!-- Campo: Contraseña -->
+                <div class="mb-3">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" th:field="*{password}" class="form-control"
+                           th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''"
+                           placeholder="Mínimo 6 caracteres">
+                    <!-- Mensaje de error si la validación @NotBlank falla -->
+                    <div class="text-danger" th:if="${#fields.hasErrors('password')}"
+                         th:errors="*{password}"></div>
+                </div>
+
+                <!-- Botón para enviar el formulario -->
+                <button type="submit" class="btn btn-registro">Registrarse</button>
+            </form>
+
+            <!-- Enlace a la página de login si ya tiene cuenta -->
+            <div class="link-login">
+                ¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════
+         FOOTER (mismo que el resto del sitio)
+         ════════════════════════════════════════════════════════════ -->
+    <footer>
+        <p>© 2026 RayStore - Todos los derechos reservados</p>
+        <p>Contacto: raystore@gmail.com</p>
+    </footer>
+
+    <!-- Script de Bootstrap para componentes interactivos -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

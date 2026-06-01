@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RayStore - Pedido #<span th:text="${pedido.id}"></span></title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+</head>
+<body>
+
+<div th:if="${session.usuario != null}" class="btn-usuario-flotante" style="cursor:default;">
+    👤 <span th:text="${session.usuario.nombre}" style="font-size:14px;"></span>
+</div>
+<a th:unless="${session.usuario != null}" th:href="@{/login}" class="btn-usuario-flotante">👤</a>
+
+<header>
+    <h1>Pedido #<span th:text="${pedido.id}"></span></h1>
+    <nav>
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/guitarras}">Guitarras</a>
+        <a th:href="@{/pianos}">Pianos</a>
+        <a th:href="@{/accesorios}">Accesorios</a>
+        <a th:href="@{/mis-pedidos}" th:if="${session.usuario != null}">Mis Pedidos</a>
+        <a th:href="@{/logout}" th:if="${session.usuario != null}">Cerrar sesión</a>
+        <a th:href="@{/login}" th:unless="${session.usuario != null}">Iniciar sesión</a>
+    </nav>
+</header>
+
+<section class="productos">
+    <div style="background:white;border-radius:12px;padding:20px;box-shadow:0 0 10px rgba(0,0,0,0.1);max-width:800px;margin:0 auto;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:20px;">
+            <div>
+                <strong>Fecha:</strong>
+                <span th:text="${#temporals.format(pedido.fecha, 'dd/MM/yyyy HH:mm')}"></span>
+            </div>
+            <div>
+                <strong>Estado:</strong>
+                <span style="background:darkcyan;color:white;padding:4px 12px;border-radius:20px;font-size:14px;" th:text="${pedido.estado}"></span>
+            </div>
+        </div>
+
+        <h3>Productos</h3>
+        <table style="width:100%;border-collapse:collapse;margin-top:10px;">
+            <thead>
+                <tr style="background:darkcyan;color:white;">
+                    <th style="padding:10px;text-align:left;">Producto</th>
+                    <th style="padding:10px;text-align:center;">Cantidad</th>
+                    <th style="padding:10px;text-align:right;">Precio Unit.</th>
+                    <th style="padding:10px;text-align:right;">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="detalle : ${pedido.detalles}" style="border-bottom:1px solid #ddd;">
+                    <td style="padding:10px;" th:text="${detalle.instrumento.nombre}"></td>
+                    <td style="padding:10px;text-align:center;" th:text="${detalle.cantidad}"></td>
+                    <td style="padding:10px;text-align:right;" th:text="'$' + ${#numbers.formatDecimal(detalle.precioUnitario, 0, 'COMMA', 0, 'POINT')} + ' COP'"></td>
+                    <td style="padding:10px;text-align:right;" th:text="'$' + ${#numbers.formatDecimal(detalle.precioUnitario * detalle.cantidad, 0, 'COMMA', 0, 'POINT')} + ' COP'"></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr style="font-weight:bold;">
+                    <td colspan="3" style="padding:10px;text-align:right;">Total:</td>
+                    <td style="padding:10px;text-align:right;" th:text="'$' + ${#numbers.formatDecimal(pedido.total, 0, 'COMMA', 0, 'POINT')} + ' COP'"></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div style="margin-top:20px;text-align:center;">
+            <a th:href="@{/mis-pedidos}" style="background:darkcyan;color:white;padding:10px 20px;border-radius:6px;text-decoration:none;">Volver a mis pedidos</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 RayStore - Todos los derechos reservados</p>
+    <p>Contacto: raystore@gmail.com</p>
+</footer>
+
+</body>
+</html>

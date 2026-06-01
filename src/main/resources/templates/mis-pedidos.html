@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RayStore - Mis Pedidos</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+</head>
+<body>
+
+<div th:if="${session.usuario != null}" class="btn-usuario-flotante" style="cursor:default;">
+    👤 <span th:text="${session.usuario.nombre}" style="font-size:14px;"></span>
+</div>
+<a th:unless="${session.usuario != null}" th:href="@{/login}" class="btn-usuario-flotante">👤</a>
+
+<header>
+    <h1>Mis Pedidos</h1>
+    <nav>
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/guitarras}">Guitarras</a>
+        <a th:href="@{/pianos}">Pianos</a>
+        <a th:href="@{/accesorios}">Accesorios</a>
+        <a th:href="@{/mis-pedidos}" th:if="${session.usuario != null}">Mis Pedidos</a>
+        <a th:href="@{/logout}" th:if="${session.usuario != null}">Cerrar sesión</a>
+        <a th:href="@{/login}" th:unless="${session.usuario != null}">Iniciar sesión</a>
+    </nav>
+</header>
+
+<section class="productos">
+    <h2>Pedidos realizados</h2>
+
+    <div th:if="${mensajeExito}" style="background:#d4edda;color:#155724;padding:12px;border-radius:8px;margin-bottom:20px;text-align:center;">
+        <span th:text="${mensajeExito}"></span>
+    </div>
+    <div th:if="${mensajeError}" style="background:#f8d7da;color:#721c24;padding:12px;border-radius:8px;margin-bottom:20px;text-align:center;">
+        <span th:text="${mensajeError}"></span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(pedidos)}" style="text-align:center;padding:40px;color:#666;">
+        <p>Aún no has realizado ningún pedido.</p>
+        <a th:href="@{/}" style="color:darkcyan;">Ir a la tienda</a>
+    </div>
+
+    <div th:each="pedido : ${pedidos}" style="background:white;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 0 10px rgba(0,0,0,0.1);">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+                <strong>Pedido #<span th:text="${pedido.id}"></span></strong>
+                <span style="margin-left:15px;color:#666;" th:text="${#temporals.format(pedido.fecha, 'dd/MM/yyyy HH:mm')}"></span>
+            </div>
+            <div>
+                <span style="background:darkcyan;color:white;padding:4px 12px;border-radius:20px;font-size:14px;" th:text="${pedido.estado}"></span>
+            </div>
+        </div>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+            <span>Total: <strong>$<span th:text="${#numbers.formatDecimal(pedido.total, 0, 'COMMA', 0, 'POINT')}"></span> COP</strong></span>
+            <a th:href="@{/pedido/{id}(id=${pedido.id})}" style="background:darkcyan;color:white;padding:8px 16px;border-radius:6px;text-decoration:none;">Ver detalle</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 RayStore - Todos los derechos reservados</p>
+    <p>Contacto: raystore@gmail.com</p>
+</footer>
+
+</body>
+</html>

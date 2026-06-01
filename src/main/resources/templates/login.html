@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RayStore - Iniciar Sesión</title>
+    <!-- Hoja de estilos propia del sitio -->
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+    <!-- Bootstrap 5 para estilos del formulario -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Estilos específicos para el formulario de login */
+        body { background: #f4f4f4; font-family: Arial, sans-serif; }
+        .card-login {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.15);
+            max-width: 450px;
+            margin: 40px auto;
+        }
+        .card-login h2 { color: darkcyan; text-align: center; margin-bottom: 25px; }
+        .btn-login {
+            background-color: darkcyan;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 6px;
+        }
+        .btn-login:hover { background-color: #006666; color: white; }
+        .link-registro { text-align: center; margin-top: 15px; }
+        .link-registro a { color: darkcyan; }
+        footer { margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <!-- ════════════════════════════════════════════════════════════
+         HEADER con navegación (mismo estilo que el resto del sitio)
+         ════════════════════════════════════════════════════════════ -->
+    <header>
+        <h1>RayStore</h1>
+        <nav>
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/guitarras}">Guitarras</a>
+            <a th:href="@{/pianos}">Pianos</a>
+            <a th:href="@{/accesorios}">Accesorios</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- ════════════════════════════════════════════════════════
+             FORMULARIO DE INICIO DE SESIÓN
+             - Se envía por POST a /login
+             - Si las credenciales son incorrectas, el backend
+               redirige a /login?error y se muestra el mensaje
+             ════════════════════════════════════════════════════════ -->
+        <div class="card-login">
+            <h2>Iniciar Sesión</h2>
+
+            <!-- Mensaje de éxito: se muestra después de registrarse -->
+            <div th:if="${mensajeExito}" class="alert alert-success text-center" role="alert">
+                <span th:text="${mensajeExito}"></span>
+            </div>
+
+            <!-- Mensaje de error: se muestra cuando ?error está en la URL -->
+            <div th:if="${param.error}" class="alert alert-danger text-center" role="alert">
+                Correo o contraseña incorrectos. Intenta de nuevo.
+            </div>
+
+            <form th:action="@{/login}" method="post">
+
+                <!-- Campo: Correo electrónico -->
+                <div class="mb-3">
+                    <label for="correo" class="form-label">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo" class="form-control"
+                           placeholder="Ej: usuario@correo.com" required>
+                </div>
+
+                <!-- Campo: Contraseña -->
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" id="password" name="password" class="form-control"
+                           placeholder="Ingresa tu contraseña" required>
+                </div>
+
+                <!-- Botón para enviar el formulario -->
+                <button type="submit" class="btn btn-login">Iniciar Sesión</button>
+            </form>
+
+            <!-- Enlace a la página de registro si no tiene cuenta -->
+            <div class="link-registro">
+                ¿No tienes cuenta? <a th:href="@{/registro}">Regístrate aquí</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════
+         FOOTER (mismo que el resto del sitio)
+         ════════════════════════════════════════════════════════════ -->
+    <footer>
+        <p>© 2026 RayStore - Todos los derechos reservados</p>
+        <p>Contacto: raystore@gmail.com</p>
+    </footer>
+
+    <!-- Script de Bootstrap para componentes interactivos -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

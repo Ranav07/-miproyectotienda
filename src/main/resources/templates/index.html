@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RayStore - Tienda de Instrumentos</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+</head>
+<body>
+
+<div th:if="${session.usuario != null}" class="btn-usuario-flotante" style="cursor:default;">
+    👤 <span th:text="${session.usuario.nombre}" style="font-size:14px;"></span>
+</div>
+<a th:unless="${session.usuario != null}" th:href="@{/login}" class="btn-usuario-flotante">👤</a>
+
+<header>
+    <h1 class="titulo-animado">Bienvenido a RayStore</h1>
+    <nav>
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/guitarras}">Guitarras</a>
+        <a th:href="@{/pianos}">Pianos</a>
+        <a th:href="@{/accesorios}">Accesorios</a>
+        <a th:href="@{/mis-pedidos}" th:if="${session.usuario != null}">Mis Pedidos</a>
+        <a th:href="@{/logout}" th:if="${session.usuario != null}">Cerrar sesión</a>
+        <a th:href="@{/login}" th:unless="${session.usuario != null}">Iniciar sesión</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Tu tienda de instrumentos musicales</h2>
+    <p>Encuentra guitarras, pianos, accesorios y más.</p>
+</section>
+
+<section class="destacados">
+    <h2>Destacados de RayStore</h2>
+    <div class="destacados-grid">
+
+        <div class="dest-item">
+            <h3>Más vendidos</h3>
+            <ul>
+                <li>🎸 Guitarra Acústica ProLine</li>
+                <li>🎹 Teclado Yamaha PSR-E373</li>
+                <li>🥁 Batería Pearl Export</li>
+            </ul>
+        </div>
+
+        <div class="dest-item">
+            <h3>Nuevos productos</h3>
+            <ul>
+                <li>🎤 Micrófono Shure SM7B</li>
+                <li>🎸 Guitarra Squier Strat</li>
+                <li>🎧 Audífonos AKG K240</li>
+            </ul>
+        </div>
+
+        <div class="dest-item">
+            <h3>Accesorios populares</h3>
+            <ul>
+                <li>🎵 Cuerdas Ernie Ball</li>
+                <li>🔌 Cable Fender 3m</li>
+                <li>📦 Pedal Boss DS-1</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<section class="servicios">
+    <h2>Servicios de RayStore</h2>
+    <div class="servicios-grid">
+
+        <div class="servicio">
+            <h3>Reparación</h3>
+            <p>Reparamos guitarras, pianos, bajos y más.</p>
+        </div>
+
+        <div class="servicio">
+            <h3>Clases personalizadas</h3>
+            <p>Aprende instrumentos con profesores expertos.</p>
+        </div>
+
+        <div class="servicio">
+            <h3>Salas de ensayo</h3>
+            <p>Reserva una sala equipada profesionalmente.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="catalogo">
+    <h2>Explora nuestro catálogo</h2>
+    <div class="catalogo-grid">
+        <a th:href="@{/guitarras}" class="cat-item">🎸 Guitarras</a>
+        <a th:href="@{/pianos}" class="cat-item">🎹 Pianos</a>
+        <a th:href="@{/accesorios}" class="cat-item">👓 Accesorios</a>
+    </div>
+</section>
+
+<section class="carrito" id="carrito">
+    <h2>🛒 Carrito de Compras</h2>
+    <ul id="lista-carrito"></ul>
+    <p id="total">Total: $0</p>
+    <button id="vaciar-carrito">Vaciar carrito</button>
+    <button id="comprar-ahora">Comprar ahora</button>
+</section>
+
+<footer>
+    <p>© 2026 RayStore - Todos los derechos reservados</p>
+    <p>Contacto: raystore@gmail.com</p>
+</footer>
+
+<script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>

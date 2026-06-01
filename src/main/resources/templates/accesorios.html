@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RayStore - Accesorios</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+</head>
+<body>
+
+<a th:href="@{/#carrito}" class="btn-carrito-flotante">🛒</a>
+<div th:if="${session.usuario != null}" class="btn-usuario-flotante" style="cursor:default;">
+    👤 <span th:text="${session.usuario.nombre}" style="font-size:14px;"></span>
+</div>
+<a th:unless="${session.usuario != null}" th:href="@{/login}" class="btn-usuario-flotante">👤</a>
+
+<header>
+    <h1>Accesorios</h1>
+    <nav>
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/guitarras}">Guitarras</a>
+        <a th:href="@{/pianos}">Pianos</a>
+        <a th:href="@{/accesorios}">Accesorios</a>
+        <a th:href="@{/mis-pedidos}" th:if="${session.usuario != null}">Mis Pedidos</a>
+        <a th:href="@{/logout}" th:if="${session.usuario != null}">Cerrar sesión</a>
+        <a th:href="@{/login}" th:unless="${session.usuario != null}">Iniciar sesión</a>
+    </nav>
+</header>
+
+<section class="productos">
+    <h2>Accesorios disponibles</h2>
+
+    <div class="grid-productos">
+
+        <div class="producto" th:each="inst : ${instrumentos}">
+            <img th:src="@{'/uploads/' + ${inst.imagen}}" th:alt="${inst.nombre}">
+            <h3 th:text="${inst.nombre}">Nombre</h3>
+            <p th:text="'$' + ${#numbers.formatDecimal(inst.precio, 0, 'COMMA', 0, 'POINT')} + ' COP'">Precio</p>
+            <button class="btn-agregar"
+                    th:data-id="${inst.id}"
+                    th:data-nombre="${inst.nombre}"
+                    th:data-precio="${inst.precio}">
+                Agregar al carrito
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 RayStore - Todos los derechos reservados</p>
+    <p>Contacto: raystore@gmail.com</p>
+</footer>
+
+<script th:src="@{/js/script.js}"></script>
+
+</body>
+</html>
